@@ -1,5 +1,5 @@
-const LearningService = require('./services/learningService');
-const Knowledge = require('./models/knowledgeModel');
+const LearningService = require('./learningService');
+const Knowledge = require('./knowledgeModel');
 
 async function dailyLearning() {
   // 1. Aprender de temas pendientes
