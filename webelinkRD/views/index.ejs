@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WebelinkRD</h1>
+      <p>Asistente Fiscal Inteligente de República Dominicana</p>
+    </header>
+    
+    <div class="chat-container">
+      <div id="chat-output"></div>
+      <div class="input-area">
+        <input type="text" id="user-input" placeholder="Pregunta sobre normativas fiscales...">
+        <button id="send-btn">Enviar</button>
+      </div>
+    </div>
+    
+    <footer>
+      <p>Sistema de inteligencia fiscal autodidacta</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('send-btn').addEventListener('click', async () => {
+      const input = document.getElementById('user-input').value;
+      const output = document.getElementById('chat-output');
+      
+      output.innerHTML += `<div class="user-message">${input}</div>`;
+      
+      try {
+        const response = await fetch('/api/ai/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: input })
+        });
+        
+        const data = await response.json();
+        output.innerHTML += `<div class="ai-message">${data.response}</div>`;
+      } catch (error) {
+        output.innerHTML += `<div class="error-message">Error: ${error.message}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
